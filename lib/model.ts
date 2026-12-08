@@ -189,6 +189,7 @@ export interface RadarData {
   early_size: number;
   live_size: number;
   global_peer: number;
+  peer_live_count: number;
   peers: PeerRow[];
   rows: RadarRow[];
   live: LiveRow[];
@@ -513,6 +514,7 @@ export function buildRadar(snapshot: Snapshot, model: ModelConstants = MODEL): {
     early_size: early,
     live_size: live.length,
     global_peer: Math.round(peers.global * 1e4) / 1e4,
+    peer_live_count: peers.table.reduce((n, p) => n + p.live_count, 0),
     peers: peers.table,
     rows: board.map((r) => radarRow(r, snapshot.watchlist.includes(r.slug))),
     live,

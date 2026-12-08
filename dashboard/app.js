@@ -347,9 +347,10 @@
     var m = DATA.model;
     var top = DATA.rows[0];
     var worked = top ? 'Worked example, rank 1 (' + top.name + '): peer ' + fmtMult(top.peer_multiple) + ' x TVL ' + fmtUsd(top.tvl_usd) + ' x size ' + fmtMult(top.size_multiplier) + ' x growth ' + fmtMult(top.growth_multiplier) + ' x maturity ' + fmtMult(top.maturity_multiplier) + ' x breadth ' + fmtMult(top.breadth_multiplier) + ' = ' + fmtUsd(top.implied_value_usd) + '.' : '';
-    var peerRows = (DATA.peers || []).slice(0, 8).map(function (p) {
+    var peerRows = (DATA.peers || []).slice().sort(function (a, b) { return b.peer_multiple - a.peer_multiple; }).map(function (p) {
       return el('tr', null, el('td', { text: p.category }), el('td', { class: 'num', text: String(p.live_count) }), el('td', { class: 'num', text: String(p.peer_multiple) }));
     });
+    peerRows.unshift(el('tr', null, el('td', { text: 'All categories (global median)' }), el('td', { class: 'num', text: String(DATA.peer_live_count) }), el('td', { class: 'num', text: String(DATA.global_peer) })));
     return el('section', { class: 'panel model' },
       el('h2', { text: 'How implied value is computed' }),
       el('p', { class: 'sub', text: 'Every row is scored by one function of the snapshot figures. No protocol name is special-cased, and no row is hand-picked. The peer multiple is the median market-cap-to-TVL ratio of live-token protocols in the same category, recomputed from this snapshot on every run.' }),

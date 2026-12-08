@@ -16,6 +16,23 @@ implied = round(peer(category) x tvl_usd x size(tvl) x growth x maturity x bread
 
 "No token" always means the record carries no token, never that the protocol has none. Implied value is a model, not a promise, and it does not predict whether or when a token is issued.
 
+## Top 10 by implied value (snapshot 2026-11-14)
+
+| Rank | Protocol | Category | TVL | Implied value |
+| --- | --- | --- | --- | --- |
+| 1 | Steakhouse Financial | Risk Curators | $2.75B | $411.1M |
+| 2 | Gauntlet | Risk Curators | $1.58B | $258.0M |
+| 3 | Veda | Onchain Capital Allocator | $1.56B | $243.3M |
+| 4 | USDD | CDP | $1.06B | $129.9M |
+| 5 | Upshift | Onchain Capital Allocator | $499.1M | $96.8M |
+| 6 | Bittensor dTAO | Dexs | $376.0M | $74.3M |
+| 7 | OnRe | RWA | $308.9M | $62.5M |
+| 8 | Nonce Capital | Risk Curators | $513.8M | $62.1M |
+| 9 | OpenTrade | RWA | $241.5M | $56.9M |
+| 10 | Plume Vaults | RWA | $211.5M | $53.5M |
+
+The full board has 178 rows (40 watchlist + 138 early) in `board.json`, each with a 7-step farm plan.
+
 ## Run it
 
 ```sh
